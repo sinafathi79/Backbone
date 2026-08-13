@@ -61,7 +61,6 @@ The deployment contains the following resources:
 * Service
 * Ingress
 * cert-manager Issuer
-* cert-manager Certificate
 
 ### Namespace
 
@@ -185,12 +184,10 @@ Apply the resources in order:
 ```bash
 kubectl apply -f namespace.yaml
 kubectl apply -f serviceaccount.yaml
-kubectl apply -f rbac.yaml
 kubectl apply -f pvc.yaml
 kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
 kubectl apply -f issuer.yaml
-kubectl apply -f certificate.yaml
 kubectl apply -f ingress.yaml
 ```
 
@@ -246,13 +243,13 @@ For local testing, add the Ingress IP address to `/etc/hosts`.
 Example:
 
 ```text
-192.168.1.100 jenkins.example.local
+192.168.1.100 jenkins.local.co
 ```
 
 Then access:
 
 ```text
-https://jenkins.example.local
+https://jenkins.local.co
 ```
 
 For production, use real DNS instead of `/etc/hosts`.
